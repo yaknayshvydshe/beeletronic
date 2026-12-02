@@ -5,9 +5,9 @@ export const es: Dict = {
   locale: 'es',
   htmlLang: 'es',
   meta: {
-    title: 'Abelha Shopping - Beeletronic',
+    title: 'Beeletronic API — catálogo de moda y calzado',
     description:
-      'Agencia de sitios web, reparación de electrónica y soluciones de software. Interfaz de demostración local.',
+      'API que escribe descripción, SEO y respuesta a reseñas a partir del catálogo de tu tienda. El precio viene de tu payload; la IA no inventa valores.',
   },
   skip: 'Saltar al contenido',
   nav: {

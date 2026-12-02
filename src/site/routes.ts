@@ -4,13 +4,13 @@ export const homeHref = (locale: Locale): string => `/${locale}/`
 
 export const pageMeta: Record<Locale, { title: string; description: string }> = {
   pt: {
-    title: 'Abelha Shopping - Beeletronic',
+    title: 'Beeletronic API — catálogo de moda e calçado',
     description:
-      'Agência de sites, reparo de eletrônicos e soluções em software. Interface de demonstração local.',
+      'API que escreve descrição, SEO e resposta a review a partir do catálogo da sua loja. O preço vem do seu payload; a IA não inventa valor.',
   },
   es: {
-    title: 'Abelha Shopping - Beeletronic',
+    title: 'Beeletronic API — catálogo de moda y calzado',
     description:
-      'Agencia de sitios web, reparación de electrónica y soluciones de software. Interfaz de demostración local.',
+      'API que escribe descripción, SEO y respuesta a reseñas a partir del catálogo de tu tienda. El precio viene de tu payload; la IA no inventa valores.',
   },
 }
