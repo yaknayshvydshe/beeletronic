@@ -147,8 +147,27 @@ no build e exponha a API por Tailscale.
 
 O Tailscale está instalado nesta máquina. Rode `tailscale status`; se estiver
 `Logged out`, faça `tailscale up` e conclua o login. O backend escuta em
-`127.0.0.1:8791`; use `tailscale serve`/`funnel` ou um proxy local para a Vercel
-alcançar a API. Não exponha a porta sem `ADMIN_TOKEN`.
+`127.0.0.1:8791`.
+
+Para a Vercel alcançar a API, habilite o Funnel no admin do tailnet e rode:
+
+```powershell
+tailscale funnel --bg 8791
+tailscale funnel status
+```
+
+A URL esperada é `https://desktop-suj64m6.tailaf3858.ts.net`. Configure na Vercel:
+
+| Variável | Valor |
+| --- | --- |
+| `VITE_API_URL` | `https://desktop-suj64m6.tailaf3858.ts.net` |
+| `VITE_ADMIN_TOKEN` | o mesmo `ADMIN_TOKEN` do backend |
+| `BUILDING_USER` | usuário do Basic Auth |
+| `BUILDING_PASSWORD` | senha do Basic Auth |
+
+O arquivo `middleware.ts` protege `/building` com Basic Auth. O CORS do backend
+aceita `https://beeletronic.vercel.app`, previews `beeletronic-*.vercel.app` e
+localhost. Não exponha a porta sem `ADMIN_TOKEN`.
 
 ## Estrutura
 

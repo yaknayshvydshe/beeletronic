@@ -19,8 +19,16 @@ import type { AssetRow, Brief, FrameRow, JobRow } from './types'
 
 const app = new Hono()
 
+const allowedOrigins = new Set(env.allowedOrigins)
+const isVercelPreview = (origin: string): boolean =>
+  /^https:\/\/beeletronic-[a-z0-9-]+\.vercel\.app$/.test(origin)
+
 app.use('*', cors({
-  origin: '*',
+  origin: (origin) => {
+    if (!origin) return origin
+    if (allowedOrigins.has(origin) || isVercelPreview(origin)) return origin
+    return undefined
+  },
   allowHeaders: ['content-type', 'x-admin-token', 'authorization'],
   allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
 }))

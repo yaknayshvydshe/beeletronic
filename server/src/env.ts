@@ -47,4 +47,17 @@ export const env = {
   klingModel: process.env.KLING_MODEL ?? 'kling-v1-6',
 
   maxUploadBytes: number(process.env.MAX_UPLOAD_BYTES, 12 * 1024 * 1024),
+  allowedOrigins: (
+    process.env.ALLOWED_ORIGINS ??
+    [
+      'https://beeletronic.vercel.app',
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'http://localhost:4173',
+      'http://127.0.0.1:4173',
+    ].join(',')
+  )
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
 } as const
