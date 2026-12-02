@@ -5,6 +5,8 @@
     { "source": "/en/:path*", "destination": "/es/", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/pt/:path*", "destination": "/pt/index.html" },
+    { "source": "/es/:path*", "destination": "/es/index.html" },
     { "source": "/building", "destination": "/building/index.html" },
     { "source": "/building/", "destination": "/building/index.html" },
     { "source": "/building/:path*", "destination": "/building/index.html" }
