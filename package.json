@@ -26,19 +26,19 @@
     "zod": "3.25.76"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.11.0",
+    "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.9",
     "@gltf-transform/cli": "4.5.1",
     "@playwright/test": "1.65.2",
-    "@types/node": "^22.10.2",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.187.0",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.0",
     "esbuild": "^0.28.2",
     "gltf-validator": "2.0.0-dev.3.10",
     "style-dictionary": "5.8.0",
-    "typescript": "^5.7.2",
-    "vite": "^6.0.5"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
   }
 }
