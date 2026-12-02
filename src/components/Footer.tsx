@@ -5,8 +5,6 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer__inner">
-        <span lang="uk">якнайшвидше</span>
-
         <nav className="footer__links" aria-label={t.footer.links}>
           <a href={profile.github} target="_blank" rel="noreferrer noopener">
             GitHub ↗

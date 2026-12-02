@@ -14,3 +14,4 @@ _check/
 tsconfig.tsbuildinfo
 skills-lock.json
 .env
+server/data

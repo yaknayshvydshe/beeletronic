@@ -1,3 +1,5 @@
 ﻿/en/* /es/ 301
 /en /es/ 301
+/building /building/index.html 200
+/building/* /building/index.html 200
 / /pt/ 302

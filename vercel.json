@@ -3,5 +3,10 @@
     { "source": "/", "destination": "/pt/", "permanent": false },
     { "source": "/en", "destination": "/es/", "permanent": true },
     { "source": "/en/:path*", "destination": "/es/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/building", "destination": "/building/index.html" },
+    { "source": "/building/", "destination": "/building/index.html" },
+    { "source": "/building/:path*", "destination": "/building/index.html" }
   ]
 }
