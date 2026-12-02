@@ -5,7 +5,7 @@
 ## Páginas
 
 - [Português](https://beeletronic.vercel.app/pt/): versão principal, em pt-BR.
-- [English](https://beeletronic.vercel.app/en/): English version.
+- [Español](https://beeletronic.vercel.app/es/): versión en español.
 
 ## Trabalho
 

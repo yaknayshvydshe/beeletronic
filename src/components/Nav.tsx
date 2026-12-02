@@ -1,17 +1,17 @@
 import { LangSwitch } from '@/components/LangSwitch'
 import { t } from '@/i18n'
-import { pageHref, type PageKey } from '@/site/routes'
+import { homeHref } from '@/site/routes'
 
-export function Nav({ current }: { current: PageKey }) {
+export function Nav() {
   return (
     <header className="nav">
       <div className="nav__inner">
-        <a className="nav__brand" href={pageHref(t.locale, 'home')} aria-label={t.nav.home}>
+        <a className="nav__brand" href={homeHref(t.locale)} aria-label={t.nav.home}>
           <img className="nav__mark" src="/abelha.svg" alt="" />
         </a>
 
         <div className="nav__bar">
-          <LangSwitch page={current} />
+          <LangSwitch />
         </div>
       </div>
     </header>

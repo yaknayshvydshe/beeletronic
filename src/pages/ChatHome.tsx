@@ -1,111 +1,65 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Honeycomb } from '@/components/Honeycomb'
 import { t } from '@/i18n'
-import { storeHeaders } from '@/lib/store'
 
-type Place = { name: string; distance: string; tag: string }
-type Group = { category: string; items: Place[] }
+const ACCEPTED = ['.mp4', '.mp3', '.md', '.txt', '.jpeg', '.png', '.svg'] as const
+const ACCEPT_ATTR = ACCEPTED.join(',')
 
-const unavailableText =
-  t.locale === 'pt'
-    ? 'O agente não respondeu. Verifique se o gateway está no ar e se a chave do modelo está configurada.'
-    : 'El agente no respondió. Verifica si el gateway está activo y la clave del modelo configurada.'
+type Attachment = {
+  readonly file: File
+  readonly id: string
+}
 
-const parseGroups = (raw: string): Group[] => {
-  const clean = raw.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '')
-  const start = clean.indexOf('{')
-  const end = clean.lastIndexOf('}')
-  if (start < 0 || end <= start) return []
+const isAccepted = (file: File): boolean => {
+  const name = file.name.toLowerCase()
+  return ACCEPTED.some((extension) => name.endsWith(extension))
+}
 
-  try {
-    const parsed = JSON.parse(clean.slice(start, end + 1)) as { groups?: unknown }
-    return Array.isArray(parsed.groups) ? (parsed.groups as Group[]) : []
-  } catch {
-    return []
-  }
+const idFor = (file: File): string => `${file.name}:${file.size}:${file.lastModified}`
+
+const formatSize = (bytes: number): string => {
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
 export function ChatHome() {
   const copy = t.site.chat
   const [value, setValue] = useState('')
-  const [model, setModel] = useState(copy.model)
-  const [thinking, setThinking] = useState(false)
-  const [groups, setGroups] = useState<Group[]>([])
-  const [partial, setPartial] = useState('')
-  const [failed, setFailed] = useState(false)
+  const [files, setFiles] = useState<Attachment[]>([])
+  const [invalid, setInvalid] = useState(false)
+  const [sent, setSent] = useState<{ query: string | null } | null>(null)
+  const fileInput = useRef<HTMLInputElement>(null)
 
-  useEffect(() => {
-    let alive = true
-    fetch('/api/ai/model')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { model?: unknown } | null) => {
-        if (alive && d && typeof d.model === 'string' && d.model.length > 0) setModel(d.model)
+  const addFiles = (event: ChangeEvent<HTMLInputElement>) => {
+    const selected = Array.from(event.target.files ?? [])
+    if (selected.length === 0) return
+
+    const accepted = selected.filter(isAccepted)
+    setInvalid(accepted.length !== selected.length)
+
+    if (accepted.length > 0) {
+      setFiles((current) => {
+        const known = new Set(current.map((item) => item.id))
+        const next = accepted
+          .map((file) => ({ file, id: idFor(file) }))
+          .filter((item) => !known.has(item.id))
+        return [...current, ...next]
       })
-      .catch(() => undefined)
-    return () => {
-      alive = false
     }
-  }, [])
 
-  const search = async (query: string) => {
-    setThinking(true)
-    setGroups([])
-    setPartial('')
-    setFailed(false)
+    event.target.value = ''
+  }
 
-    try {
-      const response = await fetch(`/api/ai/stream?q=${encodeURIComponent(query)}`, { headers: storeHeaders() })
-      if (!response.ok || !response.body) {
-        setFailed(true)
-        return
-      }
+  const removeFile = (id: string) => {
+    setFiles((current) => current.filter((item) => item.id !== id))
+  }
 
-      const reader = response.body.getReader()
-      const decoder = new TextDecoder()
-      let buffer = ''
-      let text = ''
-
-      while (true) {
-        const { done, value } = await reader.read()
-        if (done) break
-
-        buffer += decoder.decode(value, { stream: true })
-        const blocks = buffer.split('\n\n')
-        buffer = blocks.pop() ?? ''
-
-        for (const block of blocks) {
-          const event = /^event: (.+)$/m.exec(block)?.[1]
-          const dataLine = /^data: (.+)$/m.exec(block)?.[1]
-          if (!event || !dataLine) continue
-
-          const payload = JSON.parse(dataLine) as { text?: string; code?: string }
-
-          if (event === 'delta' && payload.text) {
-            text += payload.text
-            setThinking(false)
-            setPartial(text)
-          }
-
-          if (event === 'error') {
-            setFailed(true)
-            setThinking(false)
-            return
-          }
-        }
-      }
-
-      const parsed = parseGroups(text)
-      if (parsed.length > 0) {
-        setGroups(parsed)
-        setPartial('')
-      } else if (text.trim().length === 0) {
-        setFailed(true)
-      }
-    } catch {
-      setFailed(true)
-    } finally {
-      setThinking(false)
-    }
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const query = value.trim()
+    if (query.length === 0 && files.length === 0) return
+    setSent({ query: query.length > 0 ? query : null })
   }
 
   return (
@@ -119,14 +73,7 @@ export function ChatHome() {
           {copy.title}
         </h1>
 
-        <form
-          className="composer"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const query = value.trim()
-            if (query.length > 0) void search(query)
-          }}
-        >
+        <form className="composer" onSubmit={submit}>
           <label className="sr-only" htmlFor="chat-input">
             {copy.placeholder}
           </label>
@@ -142,7 +89,25 @@ export function ChatHome() {
           />
 
           <div className="composer__bar">
-            <button className="iconbtn" type="button" aria-label={copy.attach}>
+            <input
+              className="sr-only"
+              ref={fileInput}
+              id="file-input"
+              type="file"
+              multiple
+              accept={ACCEPT_ATTR}
+              tabIndex={-1}
+              aria-hidden="true"
+              onChange={addFiles}
+            />
+
+            <button
+              className="iconbtn"
+              type="button"
+              aria-label={copy.attach}
+              title={copy.attach}
+              onClick={() => fileInput.current?.click()}
+            >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M8 12.5 14.5 6a4 4 0 1 1 5.7 5.7l-8.5 8.5a6 6 0 0 1-8.5-8.5L11 4"
@@ -154,12 +119,12 @@ export function ChatHome() {
               </svg>
             </button>
 
-            <span className="composer__model">
-              <span className="composer__dot" aria-hidden="true" />
-              {model}
-            </span>
-
-            <button className="iconbtn iconbtn--solid" type="submit" aria-label={copy.send}>
+            <button
+              className="iconbtn iconbtn--solid"
+              type="submit"
+              aria-label={copy.send}
+              title={copy.send}
+            >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M12 19V5M12 5l-6 6M12 5l6 6"
@@ -174,59 +139,43 @@ export function ChatHome() {
           </div>
         </form>
 
-        {thinking && (
-          <p className="chat__thinking" role="status">
-            <span className="chat__dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            {copy.thinking}
-          </p>
-        )}
-
-        {!thinking && failed && <p className="chat__thinking">{unavailableText}</p>}
-
-        {!thinking && partial.length > 0 && <p className="chat__partial">{partial}</p>}
-
-        {!thinking && groups.length > 0 && (
-          <div className="results">
-            {groups.map((group) => (
-              <div className="results__group" key={group.category}>
-                <h2 className="results__title">{group.category}</h2>
-                <ul className="results__list">
-                  {group.items.map((item) => (
-                    <li key={item.name + item.distance}>
-                      <span className="results__name">{item.name}</span>
-                      <span className="results__meta">
-                        {item.tag} · {item.distance}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+        {files.length > 0 && (
+          <div className="attachments" role="group" aria-label={copy.files}>
+            <p className="attachments__label">{copy.files}</p>
+            <ul className="attachments__list">
+              {files.map((item) => (
+                <li className="attachments__item" key={item.id}>
+                  <span className="attachments__name" title={item.file.name}>
+                    {item.file.name}
+                  </span>
+                  <span className="attachments__size">{formatSize(item.file.size)}</span>
+                  <button
+                    className="attachments__remove"
+                    type="button"
+                    aria-label={`${copy.remove}: ${item.file.name}`}
+                    title={copy.remove}
+                    onClick={() => removeFile(item.id)}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 
-        <div className="chips">
-          {copy.chips.map((chip) => (
-            <button
-              key={chip}
-              className="chip"
-              type="button"
-              onClick={() => {
-                setValue(chip)
-                void search(chip)
-              }}
-            >
-              <span className="chip__plus" aria-hidden="true">
-                ✦
-              </span>
-              {chip}
-            </button>
-          ))}
-        </div>
+        {invalid && (
+          <p className="chat__error" role="alert">
+            {copy.invalid}
+          </p>
+        )}
+
+        {sent && (
+          <p className="chat__status" role="status">
+            {copy.localNote}
+            {sent.query ? ` “${sent.query}”` : ''}
+          </p>
+        )}
       </div>
     </section>
   )

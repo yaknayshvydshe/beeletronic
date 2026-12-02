@@ -4,15 +4,15 @@
   <url>
     <loc>https://beeletronic.vercel.app/pt/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://beeletronic.vercel.app/pt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://beeletronic.vercel.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beeletronic.vercel.app/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beeletronic.vercel.app/pt/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://beeletronic.vercel.app/en/</loc>
+    <loc>https://beeletronic.vercel.app/es/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://beeletronic.vercel.app/pt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://beeletronic.vercel.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beeletronic.vercel.app/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beeletronic.vercel.app/pt/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

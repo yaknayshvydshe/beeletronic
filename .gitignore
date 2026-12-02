@@ -13,8 +13,4 @@ _og/
 _check/
 tsconfig.tsbuildinfo
 skills-lock.json
-dist-server
 .env
-
-playwright-report/
-test-results/
