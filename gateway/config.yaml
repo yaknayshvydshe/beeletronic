@@ -37,11 +37,22 @@ model_list:
       rpm: 30
       timeout: 120
 
+  # Gemma 4 E4B "OBLITERATED" — GGUF servido por llama.cpp/vLLM em um host
+  # OpenAI-compatible. Sem GEMMA_API_BASE a rota falha e cai em bee-free.
+  - model_name: bee-gemma
+    litellm_params:
+      model: openai/gemma-4-e4b-it
+      api_base: os.environ/GEMMA_API_BASE
+      api_key: os.environ/GEMMA_API_KEY
+      rpm: 30
+      timeout: 180
+
 router_settings:
   fallbacks:
     - bee-free: ["bee-free-cloud"]
     - bee-free-cloud: ["bee-pro"]
     - bee-hf: ["bee-free"]
+    - bee-gemma: ["bee-free"]
   num_retries: 1
   retry_after: 2
   allowed_fails: 1

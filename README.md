@@ -117,6 +117,21 @@ Destino definido: Cloudflare para o site; o Worker/D1 ainda não existe. O
 `hreflang`, canonical e sitemap apontam para `https://beeletronic.vercel.app`; troque pelo
 domínio final antes de publicar.
 
+## Modelo Gemma 4 E4B
+
+O bucket privado `igorgulak/gemma-4-E4B-it-OBLITERATED-bucket` tem GGUF
+Q4/Q5/Q8 e safetensors. A rota `bee-gemma` do LiteLLM espera um endpoint
+OpenAI-compatible em `GEMMA_API_BASE` (llama.cpp ou vLLM); sem ele, cai em
+`bee-free`. O passo a passo de GPU, download e teste está em
+`deploy/gemma/README.md`. Para conferir o endpoint:
+
+```bash
+GEMMA_API_BASE=https://seu-host/v1 GEMMA_API_KEY=... npm run test:gemma
+```
+
+O padrão continua `BEE_ROUTE=bee-free`; só mude para `bee-gemma` depois que o
+smoke passar.
+
 ## Design e qualidade (02/12/2026)
 
 - **Tokens:** `design/tokens.json` é a fonte; `npm run tokens` gera

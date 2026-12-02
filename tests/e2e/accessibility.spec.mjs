@@ -5,6 +5,7 @@ const pages = ['/pt/', '/pt/precos', '/pt/docs'];
 
 for (const path of pages) {
   test(`axe: ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(path);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])

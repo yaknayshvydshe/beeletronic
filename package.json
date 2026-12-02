@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "3d:validate": "node tools/gltf-check.mjs",
     "3d:optimize": "gltf-transform optimize",
-    "3d:inspect": "gltf-transform inspect"
+    "3d:inspect": "gltf-transform inspect",
+    "test:gemma": "node tools/gemma-smoke.mjs"
   },
   "dependencies": {
     "@fastify/static": "^11.0.0",
