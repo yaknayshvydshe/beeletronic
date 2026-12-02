@@ -95,25 +95,27 @@ vercel --prod --yes
 
 - Nó logado: `desktop-suj64m6`, IP `100.105.156.19`.
 - DNS: `desktop-suj64m6.tailaf3858.ts.net`.
-- Funnel ainda **não habilitado** no tailnet na última verificação.
+- **Funnel habilitado e rodando** em `https://desktop-suj64m6.tailaf3858.ts.net` → `http://127.0.0.1:8791`.
 
-Para concluir:
+Comandos:
 
 ```powershell
 tailscale status
-tailscale funnel --bg 8791
 tailscale funnel status
+tailscale funnel --bg 8791
 ```
 
-Se o comando disser que Funnel não está habilitado, abrir o link exibido como admin do tailnet, habilitar e repetir `tailscale funnel --bg 8791`.
-
-Validação:
+Validação verificada:
 
 ```powershell
 curl.exe -s https://desktop-suj64m6.tailaf3858.ts.net/health
 ```
 
-Resposta esperada: `{"ok":true,"service":"beeletronic-media"}`.
+Resposta: `{"ok":true,"service":"beeletronic-media"}`.
+
+- `/api/v1/account` via Funnel respondeu com o token novo.
+- CORS para `https://beeletronic.vercel.app` retornou `Access-Control-Allow-Origin` correto.
+- `/building` sem Basic Auth: `401`; com Basic Auth: `200`.
 
 ## Flow / Gemini / Kling
 
@@ -134,8 +136,8 @@ Resposta esperada: `{"ok":true,"service":"beeletronic-media"}`.
 
 ## Pendências para a próxima execução (OpenBot)
 
-1. Habilitar Funnel no admin Tailscale e rodar `tailscale funnel --bg 8791`.
-2. Validar `https://desktop-suj64m6.tailaf3858.ts.net/health`.
+1. ~~Habilitar Funnel no admin Tailscale e rodar `tailscale funnel --bg 8791`.~~ Concluído; Funnel on.
+2. ~~Validar `https://desktop-suj64m6.tailaf3858.ts.net/health`.~~ Concluído.
 3. Adicionar `KLING_AK` e `KLING_SK` no `.env` (console da Kling).
 4. Confirmar com:
    ```powershell
