@@ -145,8 +145,8 @@ no build e exponha a API por Tailscale.
 
 ## Tailscale
 
-O Tailscale está instalado e logado nesta máquina? Rode `tailscale status`. Se
-estiver `Logged out`, faça `tailscale up` e conclua o login. O backend escuta em
+O Tailscale está instalado nesta máquina. Rode `tailscale status`; se estiver
+`Logged out`, faça `tailscale up` e conclua o login. O backend escuta em
 `127.0.0.1:8791`; use `tailscale serve`/`funnel` ou um proxy local para a Vercel
 alcançar a API. Não exponha a porta sem `ADMIN_TOKEN`.
 
