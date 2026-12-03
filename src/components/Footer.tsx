@@ -7,7 +7,6 @@ export function Footer() {
       <div className="wrap footer__inner">
         <nav className="footer__links" aria-label={t.footer.links}>
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a href="/privacidade.html">{t.footer.privacy}</a>
           <a href={profile.github} target="_blank" rel="noreferrer noopener">
             GitHub ↗
           </a>

@@ -66,7 +66,6 @@ worker escaparate ─proxy──▶ worker API ──▶ D1
   footer: {
     badge: 'Conexión HTTPS · TLS 1.3',
     links: 'Perfiles',
-    privacy: 'Privacidad',
   },
   site: siteEs,
 }

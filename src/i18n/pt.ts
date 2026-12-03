@@ -66,7 +66,6 @@ worker vitrine ──proxy──▶ worker API ──▶ D1
   footer: {
     badge: 'Conexão HTTPS · TLS 1.3',
     links: 'Perfis',
-    privacy: 'Privacidade',
   },
   site: sitePt,
 }
