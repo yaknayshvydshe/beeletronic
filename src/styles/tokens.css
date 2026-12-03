@@ -1,0 +1,21 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --bg: #0a0a0b;
+  --panel: #121214;
+  --line: #26262a;
+  --ink: #edeae4;
+  --muted: #98958f;
+  --accent: #fedd24;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --sans: 'Inter Tight', Inter, system-ui, sans-serif;
+  --step-0: clamp(0.95rem, 0.9rem + 0.2vw, 1rem);
+  --step-1: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --step-2: clamp(1.4rem, 1.2rem + 1vw, 2rem);
+  --step-3: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+  --step-4: clamp(2.6rem, 1.6rem + 5vw, 5.5rem);
+  --pad: clamp(1.15rem, 4vw, 3rem);
+  --max: 1180px;
+}
