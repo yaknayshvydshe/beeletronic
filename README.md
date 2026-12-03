@@ -11,12 +11,18 @@ O backend local usa Bun + Hono + Postgres e orquestra Gemini e Google Flow.
 | `/` | redireciona para `/pt/` |
 | `/pt/` | home em português |
 | `/es/` | home em espanhol |
+| `/{locale}/api` | landing da API |
+| `/{locale}/precos` | planos e comparativo |
+| `/{locale}/docs` | documentação e SDK |
+| `/{locale}/app` | painel de demonstração |
+| `/{locale}/entrar` | login por link mágico (mock) |
 | `/en` e `/en/*` | redirecionam para `/es/` |
 | `/building` | gerador de storyboard e vídeo (protótipo local) |
 
 ## O que existe hoje
 
 - Home em PT/ES com busca local e anexos.
+- Páginas de produto restauradas: API, preços, docs/SDK, painel e entrar, com dados de demonstração.
 - Gerador `/building`: foto do produto + foto opcional da pessoa → 10 painéis de
   storyboard → aprovação de 5 keyframes → 1 clipe no Flow → corte 9:16 + 1:1.
 - Backend local com jobs, créditos, ledger append-only e catálogo de provedores.
@@ -49,6 +55,7 @@ O perfil `draft` usa 360p por padrão para gastar menos créditos.
 - Node `26.13.0`
 - React 19, Vite 6, TypeScript 5.7
 - Hono, Zod, `postgres`, Sharp
+- `@upstash/redis` opcional para rate limit distribuído; sem credenciais, cai no limite local.
 - Postgres 16 local; schema compatível com Supabase
 - `bun.lock` é o único lockfile
 
@@ -98,6 +105,7 @@ ignorado pelo git. Principais variáveis:
 | `FLOW_RESOLUTION` | `360p` no draft; `720p` no final |
 | `FLOW_MAX_CREDITS` | teto por clipe (padrão 10) |
 | `KLING_AK` / `KLING_SK` | fallback pago opcional |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | rate limit distribuído opcional |
 
 ## Google Flow
 

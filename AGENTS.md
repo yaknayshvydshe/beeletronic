@@ -5,6 +5,7 @@
 - Projeto ativo neste diretório: site Beeletronic + protótipo local do gerador de comerciais.
 - Git em `main`, repositório `github.com/yaknayshvydshe/beeletronic`, produção na Vercel em `https://beeletronic.vercel.app`.
 - Front-end React 19 + TypeScript strict + Vite, PT/ES.
+- Páginas de produto restauradas: API, preços, docs/SDK, painel e entrar, com dados de demonstração.
 - Backend local em Bun + Hono + Postgres 16.
 - Gerador em `/building`: foto do produto + foto opcional da pessoa → 10 painéis → aprovação de 5 keyframes → 1 clipe no Flow → 9:16 + 1:1.
 - O backend roda localmente porque o Google Flow é dirigido pelo `flow-mcp` via Chrome. A Vercel chama a API local pelo Tailscale Funnel.
@@ -58,6 +59,8 @@ KLING_AK=
 KLING_SK=
 KLING_BASE=https://api-singapore.klingai.com
 KLING_MODEL=kling-v1-6
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
 FFMPEG_PATH=ffmpeg
 FFMPEG_VIDEO_CODEC=h264_mf
 ```
@@ -66,6 +69,7 @@ FFMPEG_VIDEO_CODEC=h264_mf
 - `VITE_ADMIN_TOKEN` é o mesmo token no bundle público; o `/building` é protegido por Basic Auth na Vercel.
 - `BUILDING_USER`/`BUILDING_PASSWORD` são secrets da Vercel usados pelo `middleware.ts`. Não colocar a senha neste arquivo.
 - `KLING_AK`/`KLING_SK` estão vazios. O Kling permanece como fallback do Flow e fica desligado até as chaves existirem; isso não bloqueia o deploy.
+- `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` são opcionais; sem eles, `src/lib/rate-limit.ts` usa limite local.
 - `server/.env.example` tem o modelo sem valores.
 
 ## Vercel
@@ -161,6 +165,9 @@ server/
 └── src/                   # Hono, Gemini, Flow MCP, Kling, jobs, MCP próprio
 src/
 ├── pages/BuildingPage.tsx
+├── pages/ApiPage.tsx | PricingPage.tsx | DocsPage.tsx | AppPage.tsx | SignInPage.tsx
+├── config/               # pricing e módulos de prompt
+├── lib/                  # schemas, rate limit e store
 ├── styles/building.css
 ├── App.tsx
 └── main.tsx

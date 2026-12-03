@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@upstash/redis": "^1.41.1",
     "hono": "^4.13.23",
     "postgres": "^4.2.0",
     "react": "^19.0.0",
