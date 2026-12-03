@@ -142,6 +142,7 @@ export type Dict = {
   readonly footer: {
     readonly badge: string
     readonly links: string
+    readonly privacy: string
   }
   readonly site: SiteCopy
 }
