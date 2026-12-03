@@ -65,7 +65,7 @@ FFMPEG_VIDEO_CODEC=h264_mf
 - `ADMIN_TOKEN` autentica a API local no header `x-admin-token`.
 - `VITE_ADMIN_TOKEN` é o mesmo token no bundle público; o `/building` é protegido por Basic Auth na Vercel.
 - `BUILDING_USER`/`BUILDING_PASSWORD` são secrets da Vercel usados pelo `middleware.ts`. Não colocar a senha neste arquivo.
-- `KLING_AK`/`KLING_SK` ainda estão pendentes. São gerados no console da Kling, não por endpoint.
+- `KLING_AK`/`KLING_SK` estão vazios. O Kling permanece como fallback do Flow e fica desligado até as chaves existirem; isso não bloqueia o deploy.
 - `server/.env.example` tem o modelo sem valores.
 
 ## Vercel
@@ -116,6 +116,7 @@ Resposta: `{"ok":true,"service":"beeletronic-media"}`.
 - `/api/v1/account` via Funnel respondeu com o token novo.
 - CORS para `https://beeletronic.vercel.app` retornou `Access-Control-Allow-Origin` correto.
 - `/building` sem Basic Auth: `401`; com Basic Auth: `200`.
+- Tailscale/Funnel validado pelo agente em 2026-12-02.
 
 ## Flow / Gemini / Kling
 
@@ -124,7 +125,7 @@ Resposta: `{"ok":true,"service":"beeletronic-media"}`.
 - Imagens do storyboard: Flow Agent/Nano Banana, 0 créditos.
 - Vídeo: Omni 1.2 Flash; draft usa 360p/8 s (8 créditos). `FLOW_MAX_CREDITS` limita o gasto.
 - Gemini texto/visão funciona. A imagem via API pode retornar `429` no free tier; o router usa Flow primeiro e Gemini de imagem como fallback.
-- Kling é fallback quando o Flow falha. Sem `KLING_AK`/`KLING_SK`, o fallback fica desligado.
+- Kling é fallback quando o Flow falha. Sem `KLING_AK`/`KLING_SK`, o fallback fica desligado; por enquanto ele permanece apenas como fallback, sem bloquear o deploy.
 - `KLING_BASE`/`KLING_MODEL` default: Singapore + `kling-v1-6`.
 
 ## Segurança
@@ -136,9 +137,9 @@ Resposta: `{"ok":true,"service":"beeletronic-media"}`.
 
 ## Pendências para a próxima execução (OpenBot)
 
-1. ~~Habilitar Funnel no admin Tailscale e rodar `tailscale funnel --bg 8791`.~~ Concluído; Funnel on.
+1. ~~Habilitar Funnel no admin Tailscale e rodar `tailscale funnel --bg 8791`.~~ Concluído; Funnel on e validado pelo agente.
 2. ~~Validar `https://desktop-suj64m6.tailaf3858.ts.net/health`.~~ Concluído.
-3. Adicionar `KLING_AK` e `KLING_SK` no `.env` (console da Kling).
+3. **Opcional:** adicionar `KLING_AK` e `KLING_SK` no `.env` (console da Kling). O Kling fica como fallback e pode permanecer desligado por enquanto.
 4. Confirmar com:
    ```powershell
    bun -e "console.log(Boolean(process.env.KLING_AK), Boolean(process.env.KLING_SK))"
